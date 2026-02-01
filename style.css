@@ -1,0 +1,382 @@
+/* Base Variables */
+:root {
+    --bg-color: #0d0d0d;
+    --text-color: #f0f0f0;
+    --accent-color: #ffffff;
+    --gray-color: #333333;
+    --light-gray: #888888;
+    --nav-bg: rgba(13, 13, 13, 0.9);
+}
+
+/* Reset & Base Styles */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+    /* Offset for sticky nav */
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+.container {
+    max-width: 1100px;
+    /* Slightly wider for the new layout */
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Navigation */
+.main-nav {
+    position: -webkit-sticky;
+    /* for Safari */
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: var(--nav-bg);
+    -webkit-backdrop-filter: blur(10px);
+    /* for Safari */
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--gray-color);
+    padding: 15px 0;
+}
+
+.nav-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.nav-link {
+    color: var(--light-gray);
+    text-decoration: none;
+    font-weight: 500;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    transition: color 0.3s ease;
+}
+
+.nav-link:hover {
+    color: var(--accent-color);
+}
+
+/* Header */
+header {
+    padding: 80px 0 60px;
+    text-align: center;
+}
+
+h1 {
+    font-size: 3rem;
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    margin-bottom: 10px;
+    line-height: 1.1;
+}
+
+.tagline {
+    color: var(--light-gray);
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+}
+
+/* Artist Sections */
+.artist-section {
+    margin-bottom: 100px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    /* Subtle separation */
+}
+
+.artist-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin: 0;
+    position: relative;
+    padding-left: 20px;
+    border-left: 4px solid var(--accent-color);
+}
+
+/* Artist Links (Icons) within header */
+.artist-links {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.icon-link {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--light-gray);
+    transition: all 0.2s ease;
+    border-radius: 50%;
+    /* Circular */
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.icon-link.disabled {
+    opacity: 0.3;
+    pointer-events: none;
+    filter: grayscale(100%);
+}
+
+.icon-link.disabled:hover {
+    color: var(--light-gray);
+    background: rgba(255, 255, 255, 0.05);
+    transform: none;
+}
+
+.icon-link:hover {
+    color: var(--text-color);
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateY(-2px);
+}
+
+/* Specific Brands */
+.icon-link.brand-spotify {
+    color: #1DB954;
+}
+
+.icon-link.brand-youtube {
+    color: #FF0000;
+}
+
+.icon-link.brand-x {
+    color: #fff;
+}
+
+.icon-link svg,
+.icon-link img {
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+    border-radius: 2px;
+    object-fit: contain;
+}
+
+.icon-link span {
+    font-size: 10px;
+    font-weight: bold;
+    color: inherit;
+}
+
+
+/* Media Grid Layout */
+/* User requested: YouTube Left, Spotify Right. 
+   We swapped HTML, so first child is YouTube, second is Spotify.
+   We want YouTube to be 1fr (flexible) and Spotify to be fixed (~350px) or proper ratio.
+*/
+.media-grid {
+    display: grid;
+    /* Main Layout: YouTube (Large) | Spotify (Side) */
+    grid-template-columns: 1fr 350px;
+    gap: 30px;
+    align-items: stretch;
+    /* Stretch to match heights */
+}
+
+/* Media Column Base */
+.media-column {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-height: 200px;
+}
+
+/* YouTube Styling */
+/* Use flex/grid to ensure items don't stretch weirdly, but container does */
+.youtube-grid {
+    /* Note: ID is youtube-container in old code, here we use direct children of .media-column */
+    width: 100%;
+}
+
+.youtube-item {
+    aspect-ratio: 16/9;
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: #000;
+    border: 1px solid #222;
+    width: 100%;
+}
+
+.youtube-item iframe {
+    width: 100%;
+    height: 100%;
+}
+
+/* Spotify Styling */
+/* .spotify-col {} Removed empty rule */
+
+.spotify-col iframe {
+    border-radius: 8px;
+    background-color: #000;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    min-height: 352px;
+    /* Ensure minimum height */
+    height: 100%;
+    /* Try to match parent height if stretched */
+
+    /* However, Spotify embeds have fixed internal designs. 
+       Usually 352px is 'tall' enough. 
+       If we want it to match YouTube (16:9 large), say 500px height, we can force it.
+    */
+    /* max-height: 600px; */
+}
+
+/* Empty Frame Styling */
+.empty-frame {
+    width: 100%;
+    height: 100%;
+    min-height: 352px;
+    /* Match standard Spotify height */
+    /* border: 1px dashed var(--gray-color); Removed as requested */
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--light-gray);
+    font-family: monospace;
+    background: rgba(255, 255, 255, 0.02);
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 60px 0;
+    color: var(--light-gray);
+    font-size: 0.8rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Hamburger Toggle (Hidden on Desktop) */
+.nav-toggle {
+    display: none;
+}
+
+.main-nav {
+    /* Ensure nav container handles relative positioning for dropdown if needed, 
+           or keep fixed. Fixed is good. */
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .media-grid {
+        grid-template-columns: 1fr;
+        /* Stack vertically */
+    }
+
+    /* Mobile Nav Accordion */
+    .main-nav {
+        padding: 0;
+    }
+
+    .nav-toggle {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        width: 30px;
+        height: 21px;
+        margin: 15px 20px;
+        /* Align with container padding */
+        cursor: pointer;
+        z-index: 1001;
+        /* Above bg */
+    }
+
+    .nav-toggle span {
+        display: block;
+        width: 100%;
+        height: 3px;
+        background-color: var(--text-color);
+        border-radius: 3px;
+        transition: all 0.3s ease;
+    }
+
+    /* Animate Hamburger */
+    .nav-toggle.active span:nth-child(1) {
+        transform: translateY(9px) rotate(45deg);
+    }
+
+    .nav-toggle.active span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .nav-toggle.active span:nth-child(3) {
+        transform: translateY(-9px) rotate(-45deg);
+    }
+
+    .nav-container {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        background-color: var(--bg-color);
+        /* Opaque bg for menu */
+        border-bottom: 1px solid var(--gray-color);
+
+        /* Accordion Logic */
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease-in-out;
+
+        gap: 0;
+        /* Reset gap */
+        padding: 0;
+
+        /* Reset old scroll props */
+        flex-wrap: nowrap;
+        overflow-x: hidden;
+        white-space: normal;
+    }
+
+    .nav-container.active {
+        max-height: 400px;
+        /* Arbitrary large height to fit links */
+        padding-bottom: 20px;
+    }
+
+    .nav-link {
+        padding: 15px 20px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        display: block;
+        width: 100%;
+        text-align: left;
+    }
+
+    .nav-link:last-child {
+        border-bottom: none;
+    }
+
+    /* On mobile, reduce placeholder height for Spotify "Coming Soon" */
+    .spotify-col .empty-frame {
+        min-height: 150px;
+    }
+}
